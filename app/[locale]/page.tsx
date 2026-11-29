@@ -64,14 +64,23 @@ export default async function HomePage({
     <div className="max-w-2xl mx-auto px-4 py-6 flex flex-col gap-6 animate-fade-up">
 
       {/* Greeting */}
-      <div className="flex flex-col gap-1">
-        <p className="text-label-sm text-[#695f26] uppercase tracking-widest font-bold">
-          {locale === 'hi' ? 'आपका स्वागत है' : locale === 'mr' ? 'आपले स्वागत आहे' : 'Welcome back'}
-        </p>
-        <h1 className="text-headline-lg text-[#2a110a]">
-          {t.greeting} <span className="inline-block">🌸</span>
-        </h1>
-        <p className="text-body-md text-[#504441]">{t.subtitle}</p>
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <p className="text-label-sm text-[#695f26] uppercase tracking-widest font-bold">
+            {locale === 'hi' ? 'आपका स्वागत है' : locale === 'mr' ? 'आपले स्वागत आहे' : 'Welcome back'}
+          </p>
+          <h1 className="text-headline-lg text-[#2a110a]">
+            {t.greeting} <span className="inline-block">🌸</span>
+          </h1>
+          <p className="text-body-md text-[#504441]">{t.subtitle}</p>
+        </div>
+        <Link href={`/${locale}/onboarding`} title="Personalize SakhiCare+">
+          <img
+            src="/images/sakhi-mascot.png"
+            alt="Sakhi Companion"
+            className="w-16 h-16 rounded-2xl object-cover border border-[#d4c3be]/50 shadow-sm shrink-0 hover:scale-105 transition-transform"
+          />
+        </Link>
       </div>
 
       {/* Quick Actions Grid */}

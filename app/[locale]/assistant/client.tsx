@@ -97,10 +97,12 @@ export function AssistantClient({ locale, dict }: AssistantClientProps) {
   return (
     <div className="max-w-lg mx-auto flex flex-col h-[calc(100vh-7rem)]">
       {/* Header */}
-      <div className="px-4 pt-4 pb-2 flex items-center gap-2 border-b border-[#d4c3be]/30">
-        <div className="w-9 h-9 rounded-full bg-[#f2e39c] flex items-center justify-center">
-          <span className="material-symbols-outlined text-[20px] text-[#2a110a]">psychology_alt</span>
-        </div>
+      <div className="px-4 pt-4 pb-2 flex items-center gap-2.5 border-b border-[#d4c3be]/30">
+        <img
+          src="/images/sakhi-mascot.png"
+          alt="Sakhi AI"
+          className="w-10 h-10 rounded-full object-cover border border-[#d4c3be]"
+        />
         <div>
           <p className="text-title-md text-[#2a110a]">{t.title}</p>
           <p className="text-label-sm text-[#695f26]">{t.disclaimer}</p>
@@ -139,7 +141,17 @@ export function AssistantClient({ locale, dict }: AssistantClientProps) {
                   {t.emergencyTitle}
                 </p>
               )}
-              <p className="text-body-md whitespace-pre-wrap">{m.content}</p>
+              <p className="text-body-md whitespace-pre-wrap">
+                {m.content.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
+                  part.startsWith('**') && part.endsWith('**') ? (
+                    <strong key={idx} className="font-semibold text-[#2a110a]">
+                      {part.slice(2, -2)}
+                    </strong>
+                  ) : (
+                    part
+                  )
+                )}
+              </p>
 
               {/* Suggested resources */}
               {m.payload?.suggested_actions && m.payload.suggested_actions.length > 0 && (
