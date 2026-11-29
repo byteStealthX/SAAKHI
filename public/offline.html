@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline — SakhiCare+</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #fff9ea;
+      color: #1d1c13;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid #d4c3be;
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+    }
+    h1 {
+      color: #2a110a;
+      font-size: 1.5rem;
+      margin: 0 0 8px;
+    }
+    p {
+      color: #504441;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0 0 20px;
+    }
+    .helplines {
+      background: #ffdad6;
+      color: #93000a;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.875rem;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .helplines a {
+      color: #93000a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    button {
+      background: #2a110a;
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>You are offline</h1>
+    <p>SakhiCare+ needs an internet connection to load pages and health guides. Emergency phone numbers still work without data.</p>
+    <div class="helplines">
+      <strong>24x7 Free Helplines (India):</strong><br />
+      Emergency: <a href="tel:112">112</a> &bull; Women Helpline: <a href="tel:181">181</a><br />
+      Ambulance: <a href="tel:102">102</a> &bull; Tele-MANAS: <a href="tel:14416">14416</a>
+    </div>
+    <button onclick="window.location.reload()">Try Again</button>
+  </div>
+</body>
+</html>

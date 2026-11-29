@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+/* =============================================
+   SakhiCare+ Design System
+   Colors sourced from Stitch design (Playfair + Jakarta Sans)
+   Primary palette: warm terracotta / cream / olive
+   ============================================= */
+
+@theme inline {
+  /* Core backgrounds */
+  --color-background: #fff9ea;
+  --color-surface: #fff9ea;
+  --color-surface-bright: #fff9ea;
+  --color-surface-dim: #dfdacb;
+  --color-surface-variant: #e8e2d3;
+
+  /* Surface containers */
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f9f3e4;
+  --color-surface-container: #f3eddf;
+  --color-surface-container-high: #eee8d9;
+  --color-surface-container-highest: #e8e2d3;
+
+  /* Primary – deep terracotta */
+  --color-primary: #2a110a;
+  --color-primary-container: #42251d;
+  --color-primary-fixed: #ffdbd1;
+  --color-primary-fixed-dim: #ebbcaf;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #b58a7f;
+  --color-on-primary-fixed: #2e140d;
+  --color-on-primary-fixed-variant: #603f35;
+  --color-inverse-primary: #ebbcaf;
+
+  /* Secondary – warm golden */
+  --color-secondary: #695f26;
+  --color-secondary-container: #f2e39c;
+  --color-secondary-fixed: #f2e39c;
+  --color-secondary-fixed-dim: #d5c783;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #6f652b;
+  --color-on-secondary-fixed: #211c00;
+  --color-on-secondary-fixed-variant: #50470f;
+
+  /* Tertiary – olive green */
+  --color-tertiary: #161a00;
+  --color-tertiary-container: #293000;
+  --color-tertiary-fixed: #dfe9a2;
+  --color-tertiary-fixed-dim: #c3cc88;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #90995a;
+  --color-on-tertiary-fixed: #191e00;
+  --color-on-tertiary-fixed-variant: #434b14;
+
+  /* Error */
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  /* On-surface */
+  --color-on-surface: #1d1c13;
+  --color-on-surface-variant: #504441;
+  --color-on-background: #1d1c13;
+
+  /* Outline */
+  --color-outline: #837470;
+  --color-outline-variant: #d4c3be;
+
+  /* Inverse */
+  --color-inverse-surface: #333027;
+  --color-inverse-on-surface: #f6f0e1;
+
+  /* Surface tint */
+  --color-surface-tint: #7a564c;
+
+  /* Fonts */
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+/* ========== Base ========== */
+html, body {
+  background: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== Scrollbars ========== */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-outline-variant); border-radius: 9999px; }
+
+/* ========== Typography Scale (matches Stitch) ========== */
+.text-display-lg {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 56px;
+  letter-spacing: -0.02em;
+}
+.text-headline-lg {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+}
+.text-headline-md {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+}
+.text-headline-sm {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.text-title-md {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.text-body-lg {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+}
+.text-body-md {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.text-body-sm {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+.text-label-lg {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+.text-label-md {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+}
+.text-label-sm {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.03em;
+}
+
+/* ========== Markdown article body ========== */
+.prose-sakhi {
+  max-width: none;
+  color: var(--color-on-surface);
+  line-height: 1.75;
+}
+.prose-sakhi h2, .prose-sakhi h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose-sakhi h2 { font-size: 1.25rem; }
+.prose-sakhi h3 { font-size: 1.1rem; }
+.prose-sakhi p { margin-bottom: 1em; }
+.prose-sakhi strong { font-weight: 700; color: var(--color-primary); }
+.prose-sakhi ul { list-style: disc; padding-left: 1.5em; margin-bottom: 1em; }
+.prose-sakhi ul li { margin-bottom: 0.4em; }
+.prose-sakhi a { color: var(--color-secondary); text-decoration: underline; }
+.prose-sakhi a:hover { color: var(--color-primary); }
+
+/* ========== Utility chips / badges ========== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  transition: all 0.15s ease;
+}
+
+/* ========== Card shadows (matches Stitch) ========== */
+.card-shadow {
+  box-shadow: 0 6px 20px -4px rgba(66, 37, 29, 0.05);
+}
+.card-shadow-lg {
+  box-shadow: 0 8px 30px rgba(66, 37, 29, 0.04);
+}
+
+/* ========== Bottom nav safe area ========== */
+.pb-nav { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+/* ========== Emergency pulse animation ========== */
+@keyframes sos-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.4); }
+  50% { transform: scale(1.03); box-shadow: 0 0 0 8px rgba(186, 26, 26, 0); }
+}
+.sos-pulse { animation: sos-pulse 2s ease-in-out infinite; }
+
+/* ========== Page fade-in ========== */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.3s ease-out both; }
+
+/* ========== Chat bubble ========== */
+.bubble-user {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary);
+  border-radius: 20px 20px 4px 20px;
+}
+.bubble-assistant {
+  background: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+  border-radius: 20px 20px 20px 4px;
+}
+.bubble-emergency {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-radius: 20px 20px 20px 4px;
+  border: 1px solid var(--color-error);
+}
+
+/* ========== Material Symbols ========== */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  user-select: none;
+}
